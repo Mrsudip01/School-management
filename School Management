@@ -1,0 +1,75 @@
+npx create-next-app@latest school-directory
+cd school-directory
+npm install react-hook-form
+// pages/addSchool.jsx
+import { useForm } from "react-hook-form";
+import { useState } from "react";
+
+export default function AddSchool() {
+  const { register, handleSubmit, formState: { errors }, reset } = useForm();
+  const [schools, setSchools] = useState([]);
+
+  const onSubmit = (data) => {
+    const imageUrl = URL.createObjectURL(data.image[0]);
+    const newSchool = { ...data, image: imageUrl };
+    setSchools([...schools, newSchool]);
+    alert("School added (mock)");
+    reset();
+  };
+
+  return (
+    <div style={{ maxWidth: "500px", margin: "auto", padding: "20px" }}>
+      <h2>Add School</h2>
+      <form onSubmit={handleSubmit(onSubmit)} encType="multipart/form-data">
+        <input {...register("name", { required: true })} placeholder="Name" /><br />
+        <input {...register("address", { required: true })} placeholder="Address" /><br />
+        <input {...register("city", { required: true })} placeholder="City" /><br />
+        <input {...register("state", { required: true })} placeholder="State" /><br />
+        <input {...register("contact", { required: true })} placeholder="Contact" /><br />
+        <input {...register("email_id", {
+          required: true,
+          pattern: /^\S+@\S+\.\S+$/i
+        })} placeholder="Email" /><br />
+        <input type="file" {...register("image", { required: true })} /><br />
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  );
+}
+// pages/showSchools.jsx
+const mockSchools = [
+  {
+    name: "Greenwood High",
+    address: "123 Green St",
+    city: "Mumbai",
+    image: "https://via.placeholder.com/150"
+  },
+  {
+    name: "Sunrise School",
+    address: "456 Sunshine Ave",
+    city: "Delhi",
+    image: "https://via.placeholder.com/150"
+  }
+];
+
+export default function ShowSchools() {
+  return (
+    <div style={{ padding: "20px" }}>
+      <h2>School List</h2>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
+        {mockSchools.map((school, index) => (
+          <div key={index} style={{
+            border: "1px solid #ccc",
+            padding: "10px",
+            width: "200px"
+          }}>
+            <img src={school.image} alt={school.name} width="100%" />
+            <h3>{school.name}</h3>
+            <p>{school.address}, {school.city}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+git init
